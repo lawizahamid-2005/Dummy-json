@@ -1,0 +1,8 @@
+{
+  "name": "Remix MockData API Portal",
+  "description": "A full-stack platform featuring a mock REST API and comprehensive developer documentation built with Node.js and MongoDB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

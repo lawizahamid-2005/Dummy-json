@@ -1,0 +1,80 @@
+<header class="sticky top-0 z-40 bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-800/90 text-slate-100">
+  <div class="h-[3px] w-full bg-gradient-to-r from-indigo-500 via-sky-400 to-teal-400" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
+    >
+      <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 via-sky-500 to-teal-400 flex items-center justify-center shadow-sm shadow-indigo-950/60" aria-hidden="true">
+        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+          <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+        </svg>
+      </span>
+      <span>DummyJSON</span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8 text-sm font-medium tracking-[0.01em] text-slate-300">
+      <a
+        href="/"
+        class="relative py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 <%= activePage === 'home' ? 'text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-teal-400' : 'hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-sky-400 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left' %>"
+      >
+        Home
+      </a>
+      <a
+        href="/custom"
+        class="relative py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 <%= activePage === 'custom' ? 'text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-teal-400' : 'hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-sky-400 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left' %>"
+      >
+        My API
+      </a>
+      <a
+        href="/docs"
+        class="relative py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 <%= activePage === 'docs' ? 'text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-teal-400' : 'hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-sky-400 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left' %>"
+      >
+        Docs
+      </a>
+      <a
+        href="/guide"
+        class="relative py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 <%= activePage === 'guide' ? 'text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-teal-400' : 'hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-sky-400 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left' %>"
+      >
+        Guide
+      </a>
+      <a
+        href="/about"
+        class="relative py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 <%= activePage === 'about' ? 'text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-teal-400' : 'hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-sky-400 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left' %>"
+      >
+        About
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-3 shrink-0">
+      <a
+        href="/docs#playground"
+        class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 to-sky-500 rounded-lg hover:from-indigo-400 hover:to-sky-400 transition-colors duration-150 shadow-sm shadow-indigo-950/60 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+      >
+        Try Live API
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 hover:text-white transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-[#0B1120] px-4 py-3 space-y-1.5">
+    <a href="/" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors <%= activePage === 'home' ? 'bg-indigo-500/20 text-teal-300 border border-indigo-400/30' : 'text-slate-200 hover:bg-slate-800/80 hover:text-white' %>">Home</a>
+    <a href="/custom" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors <%= activePage === 'custom' ? 'bg-indigo-500/20 text-teal-300 border border-indigo-400/30' : 'text-slate-200 hover:bg-slate-800/80 hover:text-white' %>">My API</a>
+    <a href="/docs" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors <%= activePage === 'docs' ? 'bg-indigo-500/20 text-teal-300 border border-indigo-400/30' : 'text-slate-200 hover:bg-slate-800/80 hover:text-white' %>">Docs</a>
+    <a href="/guide" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors <%= activePage === 'guide' ? 'bg-indigo-500/20 text-teal-300 border border-indigo-400/30' : 'text-slate-200 hover:bg-slate-800/80 hover:text-white' %>">Guide</a>
+    <a href="/about" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors <%= activePage === 'about' ? 'bg-indigo-500/20 text-teal-300 border border-indigo-400/30' : 'text-slate-200 hover:bg-slate-800/80 hover:text-white' %>">About</a>
+    <a href="/docs#playground" class="block mt-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-center text-white bg-gradient-to-r from-indigo-500 to-sky-500 hover:from-indigo-400 hover:to-sky-400 transition-colors">Try Live API</a>
+  </div>
+</header>

@@ -1,0 +1,482 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<%
+  const sections = [
+    {
+      id: 'posts',
+      title: 'Posts',
+      summary: 'Blog and editorial posts with titles, body text, tags, reaction counts, view metrics, and author references.',
+      count: stats.counts.posts,
+      endpoints: [
+        {
+          anchor: 'posts-all',
+          title: 'Get all posts',
+          description: 'Returns a paginated list of posts. Default limit is 10 items per response.',
+          method: 'GET',
+          path: '/api/posts',
+          fetchCode: `fetch('${baseUrl}/api/posts')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.postsList,
+        },
+        {
+          anchor: 'posts-single',
+          title: 'Get a single post',
+          description: 'Retrieves a single post object matching the provided numeric ID.',
+          method: 'GET',
+          path: '/api/posts/1',
+          fetchCode: `fetch('${baseUrl}/api/posts/1')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.postSingle,
+        },
+        {
+          anchor: 'posts-search',
+          title: 'Search posts',
+          description: 'Filters posts matching a keyword across title, body, and tags.',
+          method: 'GET',
+          path: '/api/posts/search?q=mongodb',
+          fetchCode: `fetch('${baseUrl}/api/posts/search?q=mongodb')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.postsSearch,
+        },
+      ],
+    },
+    {
+      id: 'products',
+      title: 'Products',
+      summary: 'Retail and hardware catalog items with pricing, discounts, ratings, inventory stock, SKUs, and category filtering.',
+      count: stats.counts.products,
+      endpoints: [
+        {
+          anchor: 'products-all',
+          title: 'Get all products',
+          description: 'Returns a paginated list of products with optional limit, skip, select, and sort parameters.',
+          method: 'GET',
+          path: '/api/products',
+          fetchCode: `fetch('${baseUrl}/api/products?limit=2')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.productsList,
+        },
+        {
+          anchor: 'products-single',
+          title: 'Get a single product',
+          description: 'Returns complete metadata for a single product by its integer ID.',
+          method: 'GET',
+          path: '/api/products/1',
+          fetchCode: `fetch('${baseUrl}/api/products/1')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.productSingle,
+        },
+        {
+          anchor: 'products-search',
+          title: 'Search products',
+          description: 'Searches product titles, descriptions, brands, and categories using the q parameter.',
+          method: 'GET',
+          path: '/api/products/search?q=keyboard',
+          fetchCode: `fetch('${baseUrl}/api/products/search?q=keyboard')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.productsSearch,
+        },
+        {
+          anchor: 'products-categories',
+          title: 'Get all product categories',
+          description: 'Returns a sorted array of distinct product category slugs.',
+          method: 'GET',
+          path: '/api/products/categories',
+          fetchCode: `fetch('${baseUrl}/api/products/categories')\n.then(res => res.json())\n.then(console.log);`,
+          sample: ['accessories', 'audio', 'electronics', 'furniture', 'home-kitchen', 'skincare', 'stationery'],
+        },
+      ],
+    },
+    {
+      id: 'users',
+      title: 'Users',
+      summary: 'Developer and customer user records including contact details, roles, company metadata, and postal addresses.',
+      count: stats.counts.users,
+      endpoints: [
+        {
+          anchor: 'users-all',
+          title: 'Get all users',
+          description: 'Returns a paginated collection of user profiles.',
+          method: 'GET',
+          path: '/api/users',
+          fetchCode: `fetch('${baseUrl}/api/users?limit=2')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.usersList,
+        },
+        {
+          anchor: 'users-single',
+          title: 'Get a single user',
+          description: 'Returns a single user object by numeric ID.',
+          method: 'GET',
+          path: '/api/users/1',
+          fetchCode: `fetch('${baseUrl}/api/users/1')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.userSingle,
+        },
+        {
+          anchor: 'users-search',
+          title: 'Search users',
+          description: 'Finds matching users by first name, last name, email, or username.',
+          method: 'GET',
+          path: '/api/users/search?q=amina',
+          fetchCode: `fetch('${baseUrl}/api/users/search?q=amina')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.usersSearch,
+        },
+      ],
+    },
+    {
+      id: 'recipes',
+      title: 'Recipes',
+      summary: 'Structured culinary recipes with ingredients, step-by-step instructions, prep times, nutrition calories, and ratings.',
+      count: stats.counts.recipes,
+      endpoints: [
+        {
+          anchor: 'recipes-all',
+          title: 'Get all recipes',
+          description: 'Returns a paginated list of recipes with difficulty, cuisine, and meal types.',
+          method: 'GET',
+          path: '/api/recipes',
+          fetchCode: `fetch('${baseUrl}/api/recipes?limit=2')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.recipesList,
+        },
+        {
+          anchor: 'recipes-single',
+          title: 'Get a single recipe',
+          description: 'Fetches a single recipe by ID including full ingredient list and instructions.',
+          method: 'GET',
+          path: '/api/recipes/1',
+          fetchCode: `fetch('${baseUrl}/api/recipes/1')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.recipeSingle,
+        },
+        {
+          anchor: 'recipes-search',
+          title: 'Search recipes',
+          description: 'Matches recipe name, cuisine, or tags using the q query string.',
+          method: 'GET',
+          path: '/api/recipes/search?q=pizza',
+          fetchCode: `fetch('${baseUrl}/api/recipes/search?q=pizza')\n.then(res => res.json())\n.then(console.log);`,
+          sample: samples.recipesSearch,
+        },
+      ],
+    },
+  ];
+%>
+
+<div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+  <!-- Mobile Quick Jump Bar -->
+  <div class="lg:hidden mb-6 pb-4 border-b border-slate-200 overflow-x-auto">
+    <div class="flex items-center gap-2 min-w-max">
+      <a href="#intro" class="px-3 py-1.5 text-xs font-medium rounded-md bg-white border border-slate-200 text-slate-700 hover:border-indigo-300">Intro</a>
+      <a href="#pagination" class="px-3 py-1.5 text-xs font-medium rounded-md bg-white border border-slate-200 text-slate-700 hover:border-indigo-300">Parameters</a>
+      <a href="#posts" class="px-3 py-1.5 text-xs font-medium rounded-md bg-white border border-slate-200 text-slate-700 hover:border-indigo-300">Posts</a>
+      <a href="#products" class="px-3 py-1.5 text-xs font-medium rounded-md bg-white border border-slate-200 text-slate-700 hover:border-indigo-300">Products</a>
+      <a href="#users" class="px-3 py-1.5 text-xs font-medium rounded-md bg-white border border-slate-200 text-slate-700 hover:border-indigo-300">Users</a>
+      <a href="#recipes" class="px-3 py-1.5 text-xs font-medium rounded-md bg-white border border-slate-200 text-slate-700 hover:border-indigo-300">Recipes</a>
+      <a href="#playground" class="px-3 py-1.5 text-xs font-medium rounded-md bg-indigo-600 text-white">Playground</a>
+    </div>
+  </div>
+
+  <div class="flex flex-col lg:flex-row gap-10 lg:gap-12">
+    <!-- Left Sticky Sidebar -->
+    <aside class="hidden lg:block w-64 shrink-0">
+      <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-4 space-y-7">
+        <div>
+          <p class="text-xs font-semibold text-slate-900">Getting Started</p>
+          <ul class="mt-2.5 space-y-1 text-sm border-l border-slate-200">
+            <li><a href="#intro" class="docs-nav-link block pl-3.5 py-1 text-slate-600 hover:text-indigo-600 transition-colors">Introduction</a></li>
+            <li><a href="#pagination" class="docs-nav-link block pl-3.5 py-1 text-slate-600 hover:text-indigo-600 transition-colors">Query Parameters</a></li>
+            <li><a href="#playground" class="docs-nav-link block pl-3.5 py-1 text-slate-600 hover:text-indigo-600 transition-colors">API Playground</a></li>
+          </ul>
+        </div>
+
+        <% sections.forEach((sec) => { %>
+          <div>
+            <a href="#<%= sec.id %>" class="text-xs font-semibold text-slate-900 hover:text-indigo-600 transition-colors">
+              <%= sec.title %>
+            </a>
+            <ul class="mt-2.5 space-y-1 text-sm border-l border-slate-200">
+              <% sec.endpoints.forEach((ep) => { %>
+                <li>
+                  <a href="#<%= ep.anchor %>" class="docs-nav-link block pl-3.5 py-1 text-slate-600 hover:text-indigo-600 transition-colors truncate">
+                    <%= ep.title %>
+                  </a>
+                </li>
+              <% }) %>
+            </ul>
+          </div>
+        <% }) %>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main class="flex-1 min-w-0 space-y-16">
+      <!-- Intro -->
+      <section id="intro" class="scroll-mt-24">
+        <p class="text-sm font-medium text-indigo-600">API Documentation</p>
+        <h1 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
+          REST API Reference
+        </h1>
+        <p class="mt-4 text-base text-slate-600 leading-relaxed max-w-3xl">
+          Use these public, read-only JSON endpoints whenever you need realistic posts, products, users, or recipes. All endpoints respond in UTF-8 JSON with open CORS headers and require no API keys.
+        </p>
+
+        <div class="mt-6 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Base Endpoint URL</p>
+            <p class="mt-1 font-mono text-sm font-medium text-slate-900 break-all"><%= baseUrl %>/api</p>
+          </div>
+          <button
+            type="button"
+            data-copy-text="<%= baseUrl %>/api"
+            class="copy-btn px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+          >
+            Copy Base URL
+          </button>
+        </div>
+      </section>
+
+      <!-- Query Parameters Guide -->
+      <section id="pagination" class="scroll-mt-24">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-slate-900">
+          Pagination, Filtering &amp; Sorting Parameters
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Combine these optional query parameters on any collection endpoint to paginate results, project specific fields, or sort records server-side.
+        </p>
+
+        <div class="mt-6 bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-neutral-50 text-xs font-semibold text-slate-700">
+                  <th class="py-3 px-4">Parameter</th>
+                  <th class="py-3 px-4">Type</th>
+                  <th class="py-3 px-4">Default</th>
+                  <th class="py-3 px-4">Example &amp; Behavior</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-600">
+                <tr>
+                  <td class="py-3 px-4 font-mono font-medium text-indigo-600">limit</td>
+                  <td class="py-3 px-4 font-mono text-xs">integer</td>
+                  <td class="py-3 px-4 font-mono text-xs tabular-nums">10</td>
+                  <td class="py-3 px-4">Max items per page (<code class="font-mono text-slate-800">0</code> returns all up to 100).</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono font-medium text-indigo-600">skip</td>
+                  <td class="py-3 px-4 font-mono text-xs">integer</td>
+                  <td class="py-3 px-4 font-mono text-xs tabular-nums">0</td>
+                  <td class="py-3 px-4">Number of records to offset for pagination (<code class="font-mono text-slate-800">?limit=5&amp;skip=5</code>).</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono font-medium text-indigo-600">select</td>
+                  <td class="py-3 px-4 font-mono text-xs">string</td>
+                  <td class="py-3 px-4 font-mono text-xs">all fields</td>
+                  <td class="py-3 px-4">Comma-separated fields to return (<code class="font-mono text-slate-800">?select=title,price</code>).</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono font-medium text-indigo-600">sortBy</td>
+                  <td class="py-3 px-4 font-mono text-xs">string</td>
+                  <td class="py-3 px-4 font-mono text-xs">id</td>
+                  <td class="py-3 px-4">Field name to sort by (e.g. <code class="font-mono text-slate-800">price</code>, <code class="font-mono text-slate-800">views</code>, <code class="font-mono text-slate-800">age</code>).</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono font-medium text-indigo-600">order</td>
+                  <td class="py-3 px-4 font-mono text-xs">asc | desc</td>
+                  <td class="py-3 px-4 font-mono text-xs">asc</td>
+                  <td class="py-3 px-4">Sort direction used alongside <code class="font-mono text-slate-800">sortBy</code>.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-mono font-medium text-indigo-600">q</td>
+                  <td class="py-3 px-4 font-mono text-xs">string</td>
+                  <td class="py-3 px-4 font-mono text-xs">required on /search</td>
+                  <td class="py-3 px-4">Case-insensitive search term on <code class="font-mono text-slate-800">/{resource}/search</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resource Endpoint Sections -->
+      <% sections.forEach((sec) => { %>
+        <section id="<%= sec.id %>" class="scroll-mt-24 pt-6 border-t border-slate-200 space-y-10">
+          <div>
+            <div class="flex items-baseline justify-between gap-4">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                <%= sec.title %>
+              </h2>
+              <span class="text-xs font-mono tabular-nums text-slate-500"><%= sec.count %> seeded records</span>
+            </div>
+            <p class="mt-2 text-base text-slate-600 leading-relaxed max-w-3xl">
+              <%= sec.summary %>
+            </p>
+          </div>
+
+          <div class="space-y-10">
+            <% sec.endpoints.forEach((ep, idx) => { %>
+              <article id="<%= ep.anchor %>" class="scroll-mt-24 bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <!-- Endpoint Header -->
+                <div class="p-5 sm:p-6 border-b border-slate-100">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 class="font-display text-lg font-bold text-slate-900"><%= ep.title %></h3>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        data-copy-text="<%= baseUrl + ep.path %>"
+                        class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors whitespace-nowrap"
+                      >
+                        Copy URL
+                      </button>
+                      <button
+                        type="button"
+                        data-run-endpoint="<%= ep.path %>"
+                        data-target-id="output-<%= ep.anchor %>"
+                        class="run-endpoint-btn px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-md transition-colors whitespace-nowrap"
+                      >
+                        Run Live
+                      </button>
+                    </div>
+                  </div>
+                  <p class="mt-1.5 text-sm text-slate-600"><%= ep.description %></p>
+
+                  <!-- Method + Route bar -->
+                  <div class="mt-4 px-3.5 py-2.5 rounded-lg bg-neutral-50 border border-slate-200 flex items-center gap-3 overflow-x-auto">
+                    <span class="px-2 py-0.5 text-xs font-mono font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded">
+                      <%= ep.method %>
+                    </span>
+                    <code class="text-xs sm:text-sm font-mono text-slate-800 whitespace-nowrap"><%= ep.path %></code>
+                  </div>
+                </div>
+
+                <!-- Fetch Example Block -->
+                <div class="bg-slate-900 text-slate-100">
+                  <div class="px-4 sm:px-5 py-2.5 border-b border-slate-800 flex items-center justify-between gap-4 bg-slate-950/60">
+                    <span class="text-xs font-mono text-slate-400">JavaScript Fetch Example</span>
+                    <button
+                      type="button"
+                      data-copy-text="<%= ep.fetchCode %>"
+                      class="copy-btn px-2.5 py-1 text-xs font-medium text-slate-300 border border-slate-700 hover:text-white hover:border-slate-500 rounded transition-colors whitespace-nowrap"
+                    >
+                      Copy Code
+                    </button>
+                  </div>
+                  <pre class="p-4 sm:p-5 text-xs sm:text-[13px] leading-relaxed font-mono text-indigo-200 overflow-x-auto"><%= ep.fetchCode %></pre>
+                </div>
+
+                <!-- Sample / Live Output Toggle Bar (DummyJSON style) -->
+                <div class="border-t border-slate-200 bg-neutral-50">
+                  <div class="px-4 sm:px-5 py-2.5 flex items-center justify-between gap-4">
+                    <button
+                      type="button"
+                      data-toggle-output="output-<%= ep.anchor %>"
+                      aria-expanded="<%= idx === 0 ? 'true' : 'false' %>"
+                      class="toggle-output-btn inline-flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-indigo-600 transition-colors"
+                    >
+                      <span class="toggle-label"><%= idx === 0 ? 'Hide Output' : 'Show Output' %></span>
+                    </button>
+                    <div class="flex items-center gap-3 text-xs font-mono tabular-nums">
+                      <span id="status-output-<%= ep.anchor %>" class="text-teal-700 font-medium">200 OK</span>
+                      <span id="time-output-<%= ep.anchor %>" class="text-slate-500">Sample JSON</span>
+                    </div>
+                  </div>
+                  <div id="output-<%= ep.anchor %>" class="<%= idx === 0 ? '' : 'hidden' %> border-t border-slate-800 bg-slate-950">
+                    <pre id="pre-output-<%= ep.anchor %>" class="p-4 sm:p-5 text-xs sm:text-[13px] leading-relaxed font-mono text-slate-200 overflow-x-auto max-h-96"><%- JSON.stringify(ep.sample, null, 2) %></pre>
+                  </div>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+        </section>
+      <% }) %>
+
+      <!-- Interactive API Playground -->
+      <section id="playground" class="scroll-mt-24 pt-6 border-t border-slate-200">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          Interactive Endpoint Playground
+        </h2>
+        <p class="mt-2 text-base text-slate-600">
+          Build custom queries against the live Express &amp; MongoClient backend and inspect the formatted response payload.
+        </p>
+
+        <div class="mt-6 bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="p-5 sm:p-6 border-b border-slate-200 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label for="pg-resource" class="block text-xs font-semibold text-slate-700 mb-1.5">Resource</label>
+                <select id="pg-resource" class="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600">
+                  <option value="posts">posts</option>
+                  <option value="products">products</option>
+                  <option value="users">users</option>
+                  <option value="recipes">recipes</option>
+                </select>
+              </div>
+              <div>
+                <label for="pg-mode" class="block text-xs font-semibold text-slate-700 mb-1.5">Operation</label>
+                <select id="pg-mode" class="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600">
+                  <option value="list">List (Paginated)</option>
+                  <option value="single">Single by ID</option>
+                  <option value="search">Search (?q=)</option>
+                </select>
+              </div>
+              <div id="pg-limit-wrap">
+                <label for="pg-limit" class="block text-xs font-semibold text-slate-700 mb-1.5">Limit</label>
+                <input id="pg-limit" type="number" min="0" max="100" value="3" class="w-full h-10 px-3 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600" />
+              </div>
+              <div id="pg-skip-wrap">
+                <label for="pg-skip" class="block text-xs font-semibold text-slate-700 mb-1.5">Skip</label>
+                <input id="pg-skip" type="number" min="0" value="0" class="w-full h-10 px-3 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600" />
+              </div>
+              <div id="pg-id-wrap" class="hidden">
+                <label for="pg-id" class="block text-xs font-semibold text-slate-700 mb-1.5">Item ID (1–20)</label>
+                <input id="pg-id" type="number" min="1" value="1" class="w-full h-10 px-3 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600" />
+              </div>
+              <div id="pg-query-wrap" class="hidden sm:col-span-2">
+                <label for="pg-query" class="block text-xs font-semibold text-slate-700 mb-1.5">Search Query (q)</label>
+                <input id="pg-query" type="text" value="api" placeholder="Enter keyword..." class="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="pg-extra-fields">
+              <div>
+                <label for="pg-select" class="block text-xs font-semibold text-slate-700 mb-1.5">Select Fields (optional)</label>
+                <input id="pg-select" type="text" placeholder="e.g. title,views" class="w-full h-10 px-3 text-sm font-mono bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600" />
+              </div>
+              <div>
+                <label for="pg-sort" class="block text-xs font-semibold text-slate-700 mb-1.5">Sort By (optional)</label>
+                <input id="pg-sort" type="text" placeholder="e.g. id" class="w-full h-10 px-3 text-sm font-mono bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600" />
+              </div>
+              <div>
+                <label for="pg-order" class="block text-xs font-semibold text-slate-700 mb-1.5">Order</label>
+                <select id="pg-order" class="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-600">
+                  <option value="asc">asc</option>
+                  <option value="desc">desc</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="px-3.5 py-2 rounded-lg bg-neutral-50 border border-slate-200 font-mono text-xs sm:text-sm text-slate-800 overflow-x-auto">
+                <span class="text-indigo-600 font-semibold">GET</span>
+                <span id="pg-preview-url" class="ml-2"><%= baseUrl %>/api/posts?limit=3&amp;skip=0</span>
+              </div>
+              <button
+                type="button"
+                id="pg-send-btn"
+                class="px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                Send Request
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-slate-100">
+            <div class="px-5 py-2.5 border-b border-slate-800 flex items-center justify-between gap-4 bg-slate-950/60">
+              <span class="text-xs font-mono text-slate-400">Live Response Payload</span>
+              <div class="flex items-center gap-4 text-xs font-mono tabular-nums">
+                <span id="pg-status" class="text-teal-400">Ready</span>
+                <span id="pg-latency" class="text-slate-400">-- ms</span>
+              </div>
+            </div>
+            <pre id="pg-output" class="p-5 text-xs sm:text-[13px] leading-relaxed font-mono text-slate-200 overflow-x-auto max-h-[420px]">Click "Send Request" to inspect the live response from Express.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

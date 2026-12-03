@@ -1,0 +1,108 @@
+    <footer class="mt-auto bg-[#0B1120] text-slate-200 border-t border-slate-800">
+      <div class="h-[2px] w-full bg-gradient-to-r from-indigo-500/80 via-sky-400/80 to-teal-400/80" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-800/90">
+          <!-- Brand & Summary -->
+          <div class="md:col-span-4">
+            <a
+              href="/"
+              class="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
+            >
+              <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 via-sky-500 to-teal-400 flex items-center justify-center shadow-sm shadow-indigo-950/60" aria-hidden="true">
+                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+                  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+                </svg>
+              </span>
+              <span>DummyJSON</span>
+            </a>
+            <p class="mt-4 text-sm text-slate-300 leading-relaxed max-w-xs">
+              Deterministic RESTful JSON endpoints for frontend prototyping, UI testing, and rapid API integration workflows.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+              <span>JSON UTF-8</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Open CORS</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Zero Auth</span>
+            </div>
+          </div>
+
+          <!-- Portal Links -->
+          <div class="md:col-span-2">
+            <h3 class="font-display text-sm font-semibold tracking-[0.01em] text-white">Portal</h3>
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+              <li><a href="/" class="hover:text-teal-300 transition-colors duration-150">Home Overview</a></li>
+              <li><a href="/custom" class="hover:text-teal-300 transition-colors duration-150">My Custom API</a></li>
+              <li><a href="/guide" class="hover:text-teal-300 transition-colors duration-150">Usage Guide</a></li>
+              <li><a href="/docs" class="hover:text-teal-300 transition-colors duration-150">API Documentation</a></li>
+              <li><a href="/docs#playground" class="hover:text-teal-300 transition-colors duration-150">Live Playground</a></li>
+              <li><a href="/about" class="hover:text-teal-300 transition-colors duration-150">Architecture</a></li>
+            </ul>
+          </div>
+
+          <!-- JSON Endpoints -->
+          <div class="md:col-span-3">
+            <h3 class="font-display text-sm font-semibold tracking-[0.01em] text-white">Core Endpoints</h3>
+            <ul class="mt-4 space-y-2.5 text-sm font-mono">
+              <li>
+                <a href="/api/posts" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors duration-150">
+                  <span class="text-teal-400 font-semibold">GET</span>
+                  <span class="group-hover:underline underline-offset-4 decoration-sky-400">/api/posts</span>
+                </a>
+              </li>
+              <li>
+                <a href="/api/products" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors duration-150">
+                  <span class="text-teal-400 font-semibold">GET</span>
+                  <span class="group-hover:underline underline-offset-4 decoration-sky-400">/api/products</span>
+                </a>
+              </li>
+              <li>
+                <a href="/api/users" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors duration-150">
+                  <span class="text-teal-400 font-semibold">GET</span>
+                  <span class="group-hover:underline underline-offset-4 decoration-sky-400">/api/users</span>
+                </a>
+              </li>
+              <li>
+                <a href="/api/recipes" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors duration-150">
+                  <span class="text-teal-400 font-semibold">GET</span>
+                  <span class="group-hover:underline underline-offset-4 decoration-sky-400">/api/recipes</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Quick Base URL Utility -->
+          <div class="md:col-span-3">
+            <h3 class="font-display text-sm font-semibold tracking-[0.01em] text-white">Base API URL</h3>
+            <div class="mt-4 rounded-xl bg-slate-900 border border-slate-800 p-4">
+              <p class="font-mono text-xs text-sky-300 break-all leading-relaxed"><%= baseUrl %>/api</p>
+              <div class="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-copy-text="<%= baseUrl %>/api"
+                  class="copy-btn px-3 py-1.5 text-xs font-medium text-white bg-indigo-500/20 border border-indigo-400/40 rounded-md hover:bg-indigo-500/30 transition-colors whitespace-nowrap shrink-0"
+                >
+                  Copy URL
+                </button>
+                <a href="/docs#pagination" class="text-xs font-medium text-teal-300 hover:text-teal-200 transition-colors whitespace-nowrap shrink-0">
+                  Query Params &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+          <p>&copy; <%= new Date().getFullYear() %> DummyJSON Portal &middot; Built with Node.js, Express, EJS, and MongoDB.</p>
+          <div class="flex items-center gap-5">
+            <a href="/docs" class="hover:text-white transition-colors">Reference</a>
+            <a href="/about" class="hover:text-white transition-colors">Stack</a>
+            <a href="/api/posts" target="_blank" rel="noopener noreferrer" class="font-mono text-sky-400 hover:text-sky-300 transition-colors">/api/posts</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="/js/portal.js" defer></script>
+  </body>
+</html>

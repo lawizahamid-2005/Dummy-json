@@ -1,0 +1,314 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="flex-1">
+  <!-- Hero Section -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div class="lg:col-span-6 flex flex-col justify-center">
+          <p class="text-sm font-medium text-indigo-600">
+            RESTful Mock Data API · Open JSON Endpoints
+          </p>
+          <h1 class="mt-3 font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12] [text-wrap:balance]">
+            Realistic JSON data for your frontend in seconds.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+            Skip dummy boilerplate and hardcoded arrays. Query paginated posts, products, users, and recipes over clean REST endpoints with zero authentication or rate-limit setup.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="/custom"
+              class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors whitespace-nowrap shrink-0"
+            >
+              Build Your Own API
+            </a>
+            <a
+              href="/docs"
+              class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+            >
+              Read Documentation
+            </a>
+          </div>
+          <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
+            <span>Base URL: <code class="font-mono text-slate-800"><%= baseUrl %>/api</code></span>
+            <span aria-hidden="true">·</span>
+            <span>Format: JSON UTF-8</span>
+            <span aria-hidden="true">·</span>
+            <span>CORS Enabled</span>
+          </div>
+        </div>
+
+        <!-- Live Hero Interactive Preview -->
+        <div class="lg:col-span-6 flex flex-col">
+          <div class="flex-1 flex flex-col rounded-xl border border-slate-200 bg-slate-900 text-slate-100 overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/60">
+              <div class="flex items-center gap-1.5" role="tablist" aria-label="Sample endpoint selector">
+                <button
+                  type="button"
+                  data-hero-endpoint="/api/posts/1"
+                  class="hero-tab px-2.5 py-1.5 text-xs font-mono font-medium rounded-md bg-indigo-600 text-white transition-colors whitespace-nowrap shrink-0"
+                >
+                  /posts/1
+                </button>
+                <button
+                  type="button"
+                  data-hero-endpoint="/api/products/1"
+                  class="hero-tab px-2.5 py-1.5 text-xs font-mono font-medium rounded-md text-slate-300 hover:text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                >
+                  /products/1
+                </button>
+                <button
+                  type="button"
+                  data-hero-endpoint="/api/users/1"
+                  class="hero-tab px-2.5 py-1.5 text-xs font-mono font-medium rounded-md text-slate-300 hover:text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                >
+                  /users/1
+                </button>
+                <button
+                  type="button"
+                  data-hero-endpoint="/api/recipes/1"
+                  class="hero-tab px-2.5 py-1.5 text-xs font-mono font-medium rounded-md text-slate-300 hover:text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                >
+                  /recipes/1
+                </button>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="hero-status" class="text-xs font-mono tabular-nums text-teal-400">200 OK</span>
+                <button
+                  type="button"
+                  id="hero-copy-btn"
+                  class="px-2.5 py-1 text-xs font-medium text-slate-300 border border-slate-700 rounded-md hover:text-white hover:border-slate-500 transition-colors whitespace-nowrap shrink-0"
+                >
+                  Copy JSON
+                </button>
+              </div>
+            </div>
+            <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800/80 flex items-center justify-between gap-3 text-xs font-mono">
+              <span class="text-slate-400 truncate">
+                <span class="text-indigo-400 font-semibold">GET</span>
+                <span id="hero-request-url" class="ml-2 text-slate-200"><%= baseUrl %>/api/posts/1</span>
+              </span>
+              <button
+                type="button"
+                id="hero-run-btn"
+                class="text-indigo-400 hover:text-indigo-300 font-medium whitespace-nowrap shrink-0"
+              >
+                Refetch
+              </button>
+            </div>
+            <pre id="hero-json-output" class="flex-1 p-4 text-xs sm:text-[13px] leading-relaxed font-mono text-slate-200 overflow-x-auto max-h-[340px]"><%- JSON.stringify(samplePost, null, 2) %></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform Stats Row (4-column strip below hero split) -->
+      <div class="mt-12 pt-10 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div>
+          <p class="text-xs font-medium text-slate-500">Resource Categories</p>
+          <p class="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">4</p>
+          <p class="mt-1 text-xs text-slate-500">Posts, Products, Users, Recipes</p>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-slate-500">Seeded Documents</p>
+          <p class="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums"><%= stats.totalRecords %></p>
+          <p class="mt-1 text-xs text-slate-500">20 structured items per collection</p>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-slate-500">REST Endpoints</p>
+          <p class="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">13</p>
+          <p class="mt-1 text-xs text-slate-500">List, Single ID, Search &amp; Categories</p>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-slate-500">Data Engine</p>
+          <p class="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900">
+            <%= stats.mode === 'mongodb' ? 'MongoDB' : 'Seeded Store' %>
+          </p>
+          <p class="mt-1 text-xs text-slate-500">Native MongoClient with auto-fallback</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick-Start Resource Cards -->
+  <section id="resources" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
+          Core API Resources
+        </h2>
+        <p class="mt-3 text-base text-slate-600 leading-relaxed">
+          Every resource exposes paginated collections, single-record lookup by ID, field projection via <code class="font-mono text-sm text-slate-800">select</code>, and full-text search.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Posts Card -->
+        <article class="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between hover:border-slate-300 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-display text-xl font-bold text-slate-900">Posts</h3>
+              <span class="text-xs font-mono tabular-nums text-slate-500"><%= stats.counts.posts %> records</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Editorial articles with titles, body copy, topic tags, view counts, author IDs, and reaction counters.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs font-mono">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-700"><span class="text-indigo-600 font-semibold">GET</span> /api/posts</span>
+                <span class="text-slate-400">Paginated list</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-700"><span class="text-indigo-600 font-semibold">GET</span> /api/posts/:id</span>
+                <span class="text-slate-400">Single post</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-center justify-between gap-4">
+            <a href="/docs#posts" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors">
+              View Posts Docs &rarr;
+            </a>
+            <a href="/api/posts" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-500 hover:text-slate-900">
+              Open JSON
+            </a>
+          </div>
+        </article>
+
+        <!-- Products Card -->
+        <article class="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between hover:border-slate-300 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-display text-xl font-bold text-slate-900">Products</h3>
+              <span class="text-xs font-mono tabular-nums text-slate-500"><%= stats.counts.products %> records</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              E-commerce catalog items complete with pricing, discount percentages, stock levels, SKUs, ratings, and categories.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs font-mono">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-700"><span class="text-indigo-600 font-semibold">GET</span> /api/products</span>
+                <span class="text-slate-400">Paginated list</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-700"><span class="text-indigo-600 font-semibold">GET</span> /api/products/:id</span>
+                <span class="text-slate-400">Single product</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-center justify-between gap-4">
+            <a href="/docs#products" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors">
+              View Products Docs &rarr;
+            </a>
+            <a href="/api/products" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-500 hover:text-slate-900">
+              Open JSON
+            </a>
+          </div>
+        </article>
+
+        <!-- Users Card -->
+        <article class="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between hover:border-slate-300 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-display text-xl font-bold text-slate-900">Users</h3>
+              <span class="text-xs font-mono tabular-nums text-slate-500"><%= stats.counts.users %> records</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Structured user profiles containing names, contact emails, roles, company departments, and street addresses.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs font-mono">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-700"><span class="text-indigo-600 font-semibold">GET</span> /api/users</span>
+                <span class="text-slate-400">Paginated list</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-700"><span class="text-indigo-600 font-semibold">GET</span> /api/users/:id</span>
+                <span class="text-slate-400">Single user</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-center justify-between gap-4">
+            <a href="/docs#users" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors">
+              View Users Docs &rarr;
+            </a>
+            <a href="/api/users" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-500 hover:text-slate-900">
+              Open JSON
+            </a>
+          </div>
+        </article>
+
+        <!-- Recipes Card -->
+        <article class="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between hover:border-slate-300 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-display text-xl font-bold text-slate-900">Recipes</h3>
+              <span class="text-xs font-mono tabular-nums text-slate-500"><%= stats.counts.recipes %> records</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Culinary entries with ingredient lists, step-by-step instructions, prep and cook times, calories, and cuisine tags.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs font-mono">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-700"><span class="text-indigo-600 font-semibold">GET</span> /api/recipes</span>
+                <span class="text-slate-400">Paginated list</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-700"><span class="text-indigo-600 font-semibold">GET</span> /api/recipes/:id</span>
+                <span class="text-slate-400">Single recipe</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-center justify-between gap-4">
+            <a href="/docs#recipes" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors">
+              View Recipes Docs &rarr;
+            </a>
+            <a href="/api/recipes" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-500 hover:text-slate-900">
+              Open JSON
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start Workflow -->
+  <section class="bg-white border-t border-slate-200 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-slate-100">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Integration Workflow
+          </h2>
+          <p class="mt-2 text-base text-slate-600">
+            Three steps from zero to live JSON responses in any JavaScript runtime.
+          </p>
+        </div>
+        <a href="/docs" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 whitespace-nowrap shrink-0">
+          Explore Full Reference &rarr;
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-display text-lg font-semibold text-slate-900">01. Pick a Resource</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Choose from <code class="font-mono text-slate-800">/api/posts</code>, <code class="font-mono text-slate-800">/api/products</code>, <code class="font-mono text-slate-800">/api/users</code>, or <code class="font-mono text-slate-800">/api/recipes</code> depending on your UI layout.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-semibold text-slate-900">02. Paginate &amp; Project</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Append <code class="font-mono text-slate-800">?limit=5&amp;skip=10</code> for pagination or <code class="font-mono text-slate-800">&amp;select=title,price</code> to return only the keys your components render.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-semibold text-slate-900">03. Fetch Anywhere</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Public read-only CORS headers allow direct browser <code class="font-mono text-slate-800">fetch()</code> calls from React, Vue, Svelte, or server-side Node scripts.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

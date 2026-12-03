@@ -1,0 +1,483 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="flex-1">
+  <!-- Guide Header & Language Switcher -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-sm font-medium text-indigo-600">Complete Portal Guide &middot; Single-Page Reference</p>
+          <h1 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
+            Everything you need to build and use your own DummyJSON API.
+          </h1>
+          <p class="mt-3 text-base text-slate-600 leading-relaxed">
+            Read the complete step-by-step walkthrough, endpoint list, and JavaScript examples on one page in English, Roman Urdu, or Urdu.
+          </p>
+        </div>
+
+        <!-- Segmented Language Control -->
+        <div class="shrink-0">
+          <p class="text-xs font-medium text-slate-500 mb-2">Select Language</p>
+          <div class="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200" role="tablist" aria-label="Guide language">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-guide-lang="en"
+              class="guide-lang-btn px-3.5 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition-colors whitespace-nowrap shrink-0"
+            >
+              English
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-guide-lang="roman"
+              class="guide-lang-btn px-3.5 py-1.5 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+            >
+              Roman Urdu
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-guide-lang="ur"
+              class="guide-lang-btn px-3.5 py-1.5 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+            >
+              اردو
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Single-Page Guide Content -->
+  <section class="py-12 lg:py-14">
+    <div id="guide-content-root" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10" dir="ltr">
+
+      <!-- ENGLISH VIEW -->
+      <div data-guide-panel="en" class="space-y-10">
+        <!-- 01 -->
+        <article class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">01. How to Create Your Own Mock Data API</h2>
+              <p class="mt-1 text-sm text-slate-600">Publish custom JSON endpoints in under a minute without writing any backend code.</p>
+            </div>
+            <a href="/custom" class="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap shrink-0">
+              Open My API Studio
+            </a>
+          </div>
+          <ol class="mt-6 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed list-decimal list-inside">
+            <li>Open <a href="/custom" class="font-semibold text-indigo-600 hover:underline">My API</a> from the top navigation bar (or click <strong>Build Your Own API</strong> on the Home page).</li>
+            <li>Enter your desired <strong>Endpoint Slug</strong> (for example: <code dir="ltr" class="font-mono text-sm text-slate-900 bg-neutral-100 px-1.5 py-0.5 rounded">students</code>, <code dir="ltr" class="font-mono text-sm text-slate-900 bg-neutral-100 px-1.5 py-0.5 rounded">orders</code>, or <code dir="ltr" class="font-mono text-sm text-slate-900 bg-neutral-100 px-1.5 py-0.5 rounded">books</code>).</li>
+            <li>Choose <strong>Response Mode</strong>: select <strong>Smart Collection (Array)</strong> when publishing a JSON array so pagination, search, sorting, and single-ID routes work automatically. Select <strong>Raw JSON (Exact)</strong> for a single object or exact payload.</li>
+            <li>Paste your own JSON inside <strong>Your Mock JSON Data</strong>, or click one of the starter <strong>Templates</strong> (<code class="font-mono text-xs">Students</code>, <code class="font-mono text-xs">Orders</code>, <code class="font-mono text-xs">Movies</code>, <code class="font-mono text-xs">Single Object</code>) and use <strong>+ Add Row</strong> or <strong>Format JSON</strong>.</li>
+            <li>Click <strong>Save &amp; Publish Endpoint</strong>. Your live REST endpoint is published immediately and ready to test.</li>
+          </ol>
+        </article>
+
+        <!-- 02 -->
+        <article class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="p-6 sm:p-8 border-b border-slate-200">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">02. Endpoints Available on Your Custom Collection</h2>
+            <p class="mt-1 text-sm text-slate-600">
+              A starter <code dir="ltr" class="font-mono text-slate-800">students</code> collection is already published. Every Smart Collection supports these routes:
+            </p>
+          </div>
+          <div class="divide-y divide-slate-100 text-sm" dir="ltr">
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students?limit=2&amp;skip=0</p>
+                <p class="mt-0.5 text-xs text-slate-500">Returns paginated list with total, skip, and limit metadata.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="/api/custom/students?limit=2&skip=0" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students?limit=2&skip=0" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students/1</p>
+                <p class="mt-0.5 text-xs text-slate-500">Fetches a single record by its ID.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="/api/custom/students/1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students/1" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students/search?q=lahore</p>
+                <p class="mt-0.5 text-xs text-slate-500">Searches across all fields in your custom items.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="/api/custom/students/search?q=lahore" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students/search?q=lahore" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students?sortBy=name&amp;order=asc&amp;select=id,name,city</p>
+                <p class="mt-0.5 text-xs text-slate-500">Sorts results and returns only selected fields.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="/api/custom/students?sortBy=name&order=asc&select=id,name,city" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students?sortBy=name&order=asc&select=id,name,city" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-teal-700 font-semibold">POST</span> /api/custom/students/add &nbsp;&middot;&nbsp; <span class="text-sky-700 font-semibold">PUT / PATCH / DELETE</span> /api/custom/students/1</p>
+                <p class="mt-0.5 text-xs text-slate-500">Add a new item, update an existing item, or remove an item from your collection.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students/add" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy Add URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-indigo-600 font-semibold">GET</span> /c/students</p>
+                <p class="mt-0.5 text-xs text-slate-500">Short alias returning your exact raw JSON payload directly.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="/c/students" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/c/students" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="p-6 sm:p-8 border-b border-slate-200">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">03. Fetch Examples for React, Next.js &amp; JavaScript</h2>
+            <p class="mt-1 text-sm text-slate-600">Copy and paste directly into your frontend app—open CORS headers are enabled on all routes.</p>
+          </div>
+          <div class="bg-slate-950 text-slate-100" dir="ltr">
+            <div class="px-6 py-3 border-b border-slate-800 flex items-center justify-between gap-4 bg-slate-900/70">
+              <span class="text-xs font-mono text-slate-400">JavaScript Fetch Snippet</span>
+              <button
+                type="button"
+                data-copy-text="fetch('<%= baseUrl %>/api/custom/students?limit=5')\n  .then(res => res.json())\n  .then(data => console.log(data));"
+                class="copy-btn px-2.5 py-1 text-xs font-medium text-slate-300 border border-slate-700 hover:text-white rounded transition-colors"
+              >
+                Copy Code
+              </button>
+            </div>
+            <pre class="p-6 text-xs sm:text-[13px] leading-relaxed font-mono text-indigo-200 overflow-x-auto">// 1. Fetch your custom collection
+fetch('<%= baseUrl %>/api/custom/students?limit=5')
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+// 2. Add a new record to your custom collection
+fetch('<%= baseUrl %>/api/custom/students/add', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name: 'Hamza Ali', grade: 'A', city: 'Multan', active: true })
+})
+  .then(res => res.json())
+  .then(console.log);</pre>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">04. Live Testing, Storage &amp; Safeguards</h2>
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-600 leading-relaxed">
+            <div>
+              <h3 class="font-display font-bold text-slate-900">Test &amp; Manage Endpoints</h3>
+              <p class="mt-1.5">Use the <strong>Test Live Endpoint</strong> panel on My API to inspect status codes and latency, and click <strong>Load</strong>, <strong>Test</strong>, or <strong>Delete</strong> in <strong>Your Published Endpoints</strong>.</p>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900">Database &amp; Fallback</h3>
+              <p class="mt-1.5">When <code class="font-mono text-slate-800">MONGODB_URI</code> is set, your custom endpoints persist in MongoDB; otherwise the built-in store keeps everything running automatically.</p>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900">Verified Safeguards</h3>
+              <p class="mt-1.5">Every slug, HTTP method, query limit, and JSON payload is validated on the server, and all displayed names and payloads are safely text-encoded.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ROMAN URDU VIEW -->
+      <div data-guide-panel="roman" class="hidden space-y-10">
+        <!-- 01 -->
+        <article class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">01. Apna Khud Ka Mock Data API Kaise Banayein?</h2>
+              <p class="mt-1 text-sm text-slate-600">Bina kisi backend code ke sirf 1 minute mein apna custom JSON API live karein.</p>
+            </div>
+            <a href="/custom" class="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap shrink-0">
+              My API Studio Kholein
+            </a>
+          </div>
+          <ol class="mt-6 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed list-decimal list-inside">
+            <li>Top navbar mein <a href="/custom" class="font-semibold text-indigo-600 hover:underline">My API</a> par click karein (ya Home page par <strong>Build Your Own API</strong> dabayein).</li>
+            <li><strong>Endpoint Slug</strong> mein apni API ka naam likhein — jaise <code dir="ltr" class="font-mono text-sm text-slate-900 bg-neutral-100 px-1.5 py-0.5 rounded">students</code>, <code dir="ltr" class="font-mono text-sm text-slate-900 bg-neutral-100 px-1.5 py-0.5 rounded">orders</code>, ya <code dir="ltr" class="font-mono text-sm text-slate-900 bg-neutral-100 px-1.5 py-0.5 rounded">books</code>.</li>
+            <li><strong>Response Mode</strong> chunein: agar aap ka data JSON array (<code dir="ltr" class="font-mono text-xs">[{ ... }]</code>) hai to <strong>Smart Collection (Array)</strong> rakhein taa ke pagination, search, sorting aur ID lookup khud chal sake. Single object ke liye <strong>Raw JSON (Exact)</strong> chunein.</li>
+            <li><strong>Your Mock JSON Data</strong> box mein apna JSON paste karein, ya upar diye <strong>Templates</strong> (<code class="font-mono text-xs">Students</code>, <code class="font-mono text-xs">Orders</code>, <code class="font-mono text-xs">Movies</code>, <code class="font-mono text-xs">Single Object</code>) aur <strong>+ Add Row</strong> / <strong>Format JSON</strong> buttons use karein.</li>
+            <li><strong>Save &amp; Publish Endpoint</strong> par click karein — aap ka REST endpoint foran live ho jayega.</li>
+          </ol>
+        </article>
+
+        <!-- 02 -->
+        <article class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="p-6 sm:p-8 border-b border-slate-200">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">02. Aap Ke Custom Endpoint Par Kaunse URLs Kaam Karte Hain?</h2>
+            <p class="mt-1 text-sm text-slate-600">
+              Starter <code dir="ltr" class="font-mono text-slate-800">students</code> collection pehle se live hai. Har Smart Collection par ye saare routes milte hain:
+            </p>
+          </div>
+          <div class="divide-y divide-slate-100 text-sm" dir="ltr">
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students?limit=2&amp;skip=0</p>
+                <p class="mt-0.5 text-xs text-slate-500">Pagination ke saath list aur total, skip, limit deta hai.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="/api/custom/students?limit=2&skip=0" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students?limit=2&skip=0" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students/1</p>
+                <p class="mt-0.5 text-xs text-slate-500">ID ke zariye ek single record nikaalta hai.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="/api/custom/students/1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students/1" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students/search?q=lahore</p>
+                <p class="mt-0.5 text-xs text-slate-500">Aap ke tamam fields mein keyword search karta hai.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="/api/custom/students/search?q=lahore" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students/search?q=lahore" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students?sortBy=name&amp;order=asc&amp;select=id,name,city</p>
+                <p class="mt-0.5 text-xs text-slate-500">Sorting aur sirf zaroori fields filter karne ke liye.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="/api/custom/students?sortBy=name&order=asc&select=id,name,city" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students?sortBy=name&order=asc&select=id,name,city" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-teal-700 font-semibold">POST</span> /api/custom/students/add &nbsp;&middot;&nbsp; <span class="text-sky-700 font-semibold">PUT / PATCH / DELETE</span> /api/custom/students/1</p>
+                <p class="mt-0.5 text-xs text-slate-500">Naya record add karein, update karein, ya collection se delete karein.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students/add" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy Add URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-slate-900"><span class="text-indigo-600 font-semibold">GET</span> /c/students</p>
+                <p class="mt-0.5 text-xs text-slate-500">Short link jo direct aap ka exact raw JSON return karta hai.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="/c/students" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/c/students" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="p-6 sm:p-8 border-b border-slate-200">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">03. React ya JavaScript App Mein Kaise Use Karein?</h2>
+            <p class="mt-1 text-sm text-slate-600">Har route par open CORS enabled hai—seedha <code class="font-mono text-slate-800">fetch()</code> se call karein.</p>
+          </div>
+          <div class="bg-slate-950 text-slate-100" dir="ltr">
+            <div class="px-6 py-3 border-b border-slate-800 flex items-center justify-between gap-4 bg-slate-900/70">
+              <span class="text-xs font-mono text-slate-400">JavaScript Fetch Example</span>
+              <button
+                type="button"
+                data-copy-text="fetch('<%= baseUrl %>/api/custom/students?limit=5')\n  .then(res => res.json())\n  .then(data => console.log(data));"
+                class="copy-btn px-2.5 py-1 text-xs font-medium text-slate-300 border border-slate-700 hover:text-white rounded transition-colors"
+              >
+                Copy Code
+              </button>
+            </div>
+            <pre class="p-6 text-xs sm:text-[13px] leading-relaxed font-mono text-indigo-200 overflow-x-auto">// 1. Apna custom collection fetch karein
+fetch('<%= baseUrl %>/api/custom/students?limit=5')
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+// 2. Collection mein naya item add karein
+fetch('<%= baseUrl %>/api/custom/students/add', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name: 'Hamza Ali', grade: 'A', city: 'Multan', active: true })
+})
+  .then(res => res.json())
+  .then(console.log);</pre>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">04. Live Testing, Storage aur Security</h2>
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-600 leading-relaxed">
+            <div>
+              <h3 class="font-display font-bold text-slate-900">Live Test aur Manage</h3>
+              <p class="mt-1.5">My API par <strong>Test Live Endpoint</strong> box se status aur latency check karein, aur <strong>Your Published Endpoints</strong> se kisi bhi endpoint ko <strong>Load</strong>, <strong>Test</strong> ya <strong>Delete</strong> karein.</p>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900">MongoDB aur Fallback</h3>
+              <p class="mt-1.5">Agar <code class="font-mono text-slate-800">MONGODB_URI</code> set ho to saara data MongoDB mein save hota hai, warna built-in store automatically sab handle karta hai.</p>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900">Safe Validation</h3>
+              <p class="mt-1.5">Har slug, HTTP method, aur JSON payload server par validate hota hai, aur UI mein aap ka data safely text-encoded dikhaya jata hai.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- URDU SCRIPT VIEW -->
+      <div data-guide-panel="ur" class="hidden space-y-10 leading-loose">
+        <!-- 01 -->
+        <article class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">01. اپنا ذاتی موک ڈیٹا API کیسے بنائیں؟</h2>
+              <p class="mt-1 text-sm text-slate-600">بغیر کسی بیک اینڈ کوڈ کے ایک منٹ میں اپنا کسٹم JSON API لائیو کریں۔</p>
+            </div>
+            <a href="/custom" class="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap shrink-0">
+              My API اسٹوڈیو کھولیں
+            </a>
+          </div>
+          <ol class="mt-6 space-y-4 text-sm sm:text-base text-slate-700 list-decimal list-inside">
+            <li>اوپر نیویگیشن بار میں <a href="/custom" class="font-semibold text-indigo-600 hover:underline">My API</a> پر کلک کریں (یا ہوم پیج پر <strong>Build Your Own API</strong> دبائیں)۔</li>
+            <li><strong>Endpoint Slug</strong> میں اپنی API کا نام لکھیں — مثلاً <code dir="ltr" class="font-mono text-sm text-slate-900 bg-neutral-100 px-1.5 py-0.5 rounded">students</code> یا <code dir="ltr" class="font-mono text-sm text-slate-900 bg-neutral-100 px-1.5 py-0.5 rounded">orders</code>۔</li>
+            <li><strong>Response Mode</strong> منتخب کریں: اگر آپ کا ڈیٹا JSON ارے ہے تو <strong>Smart Collection (Array)</strong> رکھیں تاکہ پیجینیشن، سرچ، سورٹنگ اور ID سے تلاش خودکار کام کرے۔ سنگل آبجیکٹ کے لیے <strong>Raw JSON (Exact)</strong> منتخب کریں۔</li>
+            <li><strong>Your Mock JSON Data</strong> باکس میں اپنا JSON پیسٹ کریں، یا تیار <strong>Templates</strong> اور <strong>+ Add Row</strong> / <strong>Format JSON</strong> بٹنز استعمال کریں۔</li>
+            <li><strong>Save &amp; Publish Endpoint</strong> پر کلک کریں — آپ کا لائیو REST لنک فوراً تیار ہو جائے گا۔</li>
+          </ol>
+        </article>
+
+        <!-- 02 -->
+        <article class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="p-6 sm:p-8 border-b border-slate-200">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">02. کسٹم کلیکشن پر دستیاب تمام اینڈپوائنٹس</h2>
+            <p class="mt-1 text-sm text-slate-600">
+              ایک نمونہ <code dir="ltr" class="font-mono text-slate-800">students</code> کلیکشن پہلے سے موجود ہے۔ ہر سمارٹ کلیکشن پر یہ تمام لنکس کام کرتے ہیں:
+            </p>
+          </div>
+          <div class="divide-y divide-slate-100 text-sm">
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p dir="ltr" class="font-mono text-slate-900 text-left"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students?limit=2&amp;skip=0</p>
+                <p class="mt-0.5 text-xs text-slate-500">پیجینیشن کے ساتھ فہرست اور total, skip, limit فراہم کرتا ہے۔</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0" dir="ltr">
+                <a href="/api/custom/students?limit=2&skip=0" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students?limit=2&skip=0" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p dir="ltr" class="font-mono text-slate-900 text-left"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students/1</p>
+                <p class="mt-0.5 text-xs text-slate-500">ID کے ذریعے ایک ریکارڈ حاصل کرتا ہے۔</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0" dir="ltr">
+                <a href="/api/custom/students/1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students/1" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p dir="ltr" class="font-mono text-slate-900 text-left"><span class="text-indigo-600 font-semibold">GET</span> /api/custom/students/search?q=lahore</p>
+                <p class="mt-0.5 text-xs text-slate-500">آپ کے تمام فیلڈز میں لفظ کے مطابق تلاش کرتا ہے۔</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0" dir="ltr">
+                <a href="/api/custom/students/search?q=lahore" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students/search?q=lahore" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p dir="ltr" class="font-mono text-slate-900 text-left"><span class="text-teal-700 font-semibold">POST</span> /api/custom/students/add &nbsp;&middot;&nbsp; <span class="text-sky-700 font-semibold">PUT / DELETE</span> /api/custom/students/1</p>
+                <p class="mt-0.5 text-xs text-slate-500">نیا ریکارڈ شامل کریں، اپڈیٹ کریں یا حذف کریں۔</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0" dir="ltr">
+                <button type="button" data-copy-text="<%= baseUrl %>/api/custom/students/add" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy Add URL</button>
+              </div>
+            </div>
+            <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p dir="ltr" class="font-mono text-slate-900 text-left"><span class="text-indigo-600 font-semibold">GET</span> /c/students</p>
+                <p class="mt-0.5 text-xs text-slate-500">مختصر لنک جو براہ راست آپ کا اصل JSON ڈیٹا دیتا ہے۔</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0" dir="ltr">
+                <a href="/c/students" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors">Open Live</a>
+                <button type="button" data-copy-text="<%= baseUrl %>/c/students" class="copy-btn px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">Copy URL</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div class="p-6 sm:p-8 border-b border-slate-200">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">03. ری ایکٹ یا جاوا اسکرپٹ ایپ میں استعمال کرنے کا طریقہ</h2>
+            <p class="mt-1 text-sm text-slate-600">تمام روٹس پر CORS کھلا ہے—براہِ راست <code dir="ltr" class="font-mono text-slate-800">fetch()</code> کے ذریعے ڈیٹا حاصل کریں۔</p>
+          </div>
+          <div class="bg-slate-950 text-slate-100" dir="ltr">
+            <div class="px-6 py-3 border-b border-slate-800 flex items-center justify-between gap-4 bg-slate-900/70">
+              <span class="text-xs font-mono text-slate-400">JavaScript Fetch Snippet</span>
+              <button
+                type="button"
+                data-copy-text="fetch('<%= baseUrl %>/api/custom/students?limit=5')\n  .then(res => res.json())\n  .then(data => console.log(data));"
+                class="copy-btn px-2.5 py-1 text-xs font-medium text-slate-300 border border-slate-700 hover:text-white rounded transition-colors"
+              >
+                Copy Code
+              </button>
+            </div>
+            <pre class="p-6 text-xs sm:text-[13px] leading-relaxed font-mono text-indigo-200 overflow-x-auto">fetch('<%= baseUrl %>/api/custom/students?limit=5')
+  .then(res => res.json())
+  .then(data => console.log(data));</pre>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">04. لائیو ٹیسٹنگ، اسٹوریج اور تحفظ</h2>
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-600">
+            <div>
+              <h3 class="font-display font-bold text-slate-900">لائیو ٹیسٹ اور مینیجمنٹ</h3>
+              <p class="mt-1.5">My API پر موجود ٹیسٹر سے اسٹیٹس اور رفتار چیک کریں اور اپنی لسٹ سے کسی بھی اینڈپوائنٹ کو Load، Test یا Delete کریں۔</p>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900">MongoDB اور بلٹ اِن اسٹور</h3>
+              <p class="mt-1.5"><code dir="ltr" class="font-mono text-slate-800">MONGODB_URI</code> دینے پر ڈیٹا MongoDB میں محفوظ رہتا ہے، بصورتِ دیگر بلٹ اِن اسٹور خودکار چلتا رہتا ہے۔</p>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900">محفوظ تصدیق</h3>
+              <p class="mt-1.5">ہر سلگ، HTTP طریقہ کار اور JSON ڈیٹا سرور پر چیک ہوتا ہے اور صفحے پر محفوظ ٹیکسٹ فارمیٹ میں دکھایا جاتا ہے۔</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<script src="/js/guide.js" defer></script>
+<%- include('../partials/footer') %>
